@@ -105,7 +105,7 @@ If $k>n$, then $\hat q=+\infty$ and the coverage is $1$.
 The calibration and test distributions need not be exchangeable; only the i.i.d.\
 calibration sample and the independence of the test point are required. The term
 $k/(n+1)$ is the standard finite-sample term of split conformal
-\cite{vovk2005,lei2018} (with equality in the continuous case), and $-\kappa$ is
+\citep{vovk2005,lei2018} (with equality in the continuous case), and $-\kappa$ is
 the price of drift. This is the exact form of Theorem~2A; no ``ignoring
 finite-sample terms'' is involved. If only an upper bound
 $\bar\kappa\ge\kappa$ is known (the original $\kappa_{\mathrm{conf}}$ formulation),
@@ -148,7 +148,7 @@ where
 
 This is a PAC bound on \emph{conditional} coverage, not an unconditional marginal
 bound; for the PAC/risk-control reading of such statements see
-\cite{bates2021}. Equation~\eqref{eq:a3-2.2} says that, with probability at least
+\citet{bates2021}. Equation~\eqref{eq:a3-2.2} says that, with probability at least
 $1-\delta_{\mathrm{cal}}-\delta_\kappa$ over the calibration and test-score samples,
 the coverage probability
 $F_{\mathrm{test}}(\hat q)=\Pr\{E\le\hat q\mid\text{data}\}$ of a new test point is
@@ -301,7 +301,7 @@ $F_{\mathrm{test}}$ and does not condition on $X$, regime or branch.
 Corollary~2.2 is a confidence lower bound on the same marginal object $\gamma$
 with estimated $\kappa$, and Theorem~2B is a PAC lower bound on the
 \emph{conditional} coverage given the data. None of the three is a
-branch-conditional coverage guarantee; see \cite{barber2021} for the limits
+branch-conditional coverage guarantee; see \citet{barber2021} for the limits
 of distribution-free conditional inference. The drift $\kappa$ is a
 one-dimensional KS distance between marginal score CDFs and is \emph{not} a
 sufficient statistic for conditional coverage; the non-identifiability and minimax
@@ -336,7 +336,7 @@ A discrete example shows the bound can be conservative: for a Bernoulli$(1/2)$
 law with $n=k=1$, $\mathbb E[F(E_{(1)})]=3/4>1/2$.
 \end{proof}
 
-\begin{aIIIlemB}[\cite{massart1990}]
+\begin{aIIIlemB}[\citealt{massart1990}]
 Let $E_1,\dots,E_N$ be i.i.d.\ $F$ and let $\hat F_N$ be the
 empirical CDF. Then for every $\varepsilon>0$,
 \begin{equation}\label{eq:a3-3.2}
@@ -377,7 +377,7 @@ $1-\delta_\kappa/2$; the union bound gives \eqref{eq:a3-3.3}.
 
 \begin{aIIIremD}
 The frequently cited form $2\exp(-2nm\varepsilon^2/(n+m))$ is the \emph{two-sample}
-DKWM inequality. \cite{weiDudley2012} show that, for equal sample sizes, the
+DKWM inequality. \citet{weiDudley2012} show that, for equal sample sizes, the
 constant $2$ is valid \emph{if and only if} $n\ge458$; there are counterexamples for
 smaller samples. We therefore do not use that form and instead combine two
 \emph{one-sample} DKW inequalities as in \eqref{eq:a3-3.3}, which is valid for all

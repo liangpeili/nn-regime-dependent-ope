@@ -348,7 +348,7 @@ def emit_table(actual: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
-NN_BUILD = ROOT / "results/build/nn-v14-2026-12-10"
+NN_BUILD = ROOT / "results/build/nn-v15-2026-12-10"
 NN_OBJECTS = {
     "paper/main-nn.md": ROOT / "paper/main-nn.md",
     "paper/latex/nn/main-nn.tex": ROOT / "paper/latex/nn/main-nn.tex",

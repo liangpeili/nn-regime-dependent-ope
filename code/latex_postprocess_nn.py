@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply display-math patches and complete numeric citation mapping for Neural Networks."""
+"""Apply display-math patches and complete APA author-year citation mapping for Neural Networks."""
 import argparse
 import re
 from pathlib import Path
@@ -30,52 +30,53 @@ NN_APPENDIX_FIXED_TAGS = {
     'appendix-a6.tex': {'aVIfixedtag': [f'A6.e{i}' for i in range(1, 5)]},
 }
 
-# Complete author-year -> \cite{...} mapping for all 46 entries in refs.bib.
+# Complete author-year -> \citep / \citet mapping for all 46 entries in refs.bib
+# (APA/Harvard author-year style via elsarticle-harv.bst).
 # Longer multi-author strings appear before shorter substrings.
 NN_CITE_REPS = [
     ('(Shi et al., 2022; Uehara et al., 2023; Zhang and Jiang, 2024, 2025; Luo et al., 2026)',
-     r'~\cite{shi2022,uehara2023,zhang2024,zhang2025,luo2026}'),
+     r'~\citep{shi2022,uehara2023,zhang2024,zhang2025,luo2026}'),
     ('(Shi et al., 2022; Uehara et al., 2023; Zhang and Jiang, 2024, 2025; Kwon et al., 2024; Luo et al., 2026; van der Laan and Kallus, 2025; Gan et al., 2025)',
-     r'~\cite{shi2022,uehara2023,zhang2024,zhang2025,kwon2024,luo2026,vanderlaan2025,gan2025}'),
+     r'~\citep{shi2022,uehara2023,zhang2024,zhang2025,kwon2024,luo2026,vanderlaan2025,gan2025}'),
     ('(Shi 2022; Uehara 2023; Zhang--Jiang 2024/25)',
-     r'~\cite{shi2022,uehara2023,zhang2024,zhang2025,luo2026}'),
+     r'~\citep{shi2022,uehara2023,zhang2024,zhang2025,luo2026}'),
     ('(Tibshirani et al., 2019; Ai and Ren, 2024; Xu et al., 2025; Correia and Louizos, 2025; Aolaritei et al., 2025; Pournaderi, 2026; Choi, 2026; Wang and Goel, 2026)',
-     r'~\cite{tibshirani2019,ai2024,xu2025,correia2025,aolaritei2025,pournaderi2026,choi2026,wang2026}'),
+     r'~\citep{tibshirani2019,ai2024,xu2025,correia2025,aolaritei2025,pournaderi2026,choi2026,wang2026}'),
     ('(Gibbs and Candès, 2021; Principato and Stoltz, 2025; Lade et al., 2026)',
-     r'~\cite{gibbs2021,principato2025,lade2026}'),
+     r'~\citep{gibbs2021,principato2025,lade2026}'),
     ('(Nezlobin and Tassy, 2025; Willetts and Harrington, 2024; Fukasawa, 2026)',
-     r'~\cite{nezlobin2025,willetts2024,fukasawa2026}'),
+     r'~\citep{nezlobin2025,willetts2024,fukasawa2026}'),
     ('(Cartea et al., 2024; Bergault et al., 2025; Chionas et al., 2026)',
-     r'~\cite{cartea2024,bergault2025,chionas2026}'),
-    ('(Chevalier et al., 2024, 2025; Barucci et al., 2025)',
-     r'~\cite{chevalier2024,chevalier2025,barucci2025}'),
+     r'~\citep{cartea2024,bergault2025,chionas2026}'),
+    ('(Chevalier et al., 2024, 2025; Barucci et al., 2026)',
+     r'~\citep{chevalier2024,chevalier2025,barucci2025}'),
     ('(Barber et al., 2021; Jin and Ren, 2024; Lakkaraju et al., 2017)',
-     r'~\cite{barber2021,jin2024jomi,lakkaraju2017}'),
+     r'~\citep{barber2021,jin2024jomi,lakkaraju2017}'),
     ('(Massart, 1990; Wei and Dudley, 2012)',
-     r'~\cite{massart1990,weiDudley2012}'),
+     r'~\citep{massart1990,weiDudley2012}'),
     ('(Tibshirani et al., 2019; Barber et al., 2023)',
-     r'~\cite{tibshirani2019,barber2023}'),
+     r'~\citep{tibshirani2019,barber2023}'),
     ('(Vovk et al., 2005; Lei et al., 2018)',
-     r'~\cite{vovk2005,lei2018}'),
-    ('(Tibshirani et al., 2019)', r'~\cite{tibshirani2019}'),
-    ('following Tibshirani et al., 2019,', r'following Tibshirani et al.~\cite{tibshirani2019},'),
-    ('(Barber et al., 2023)', r'~\cite{barber2023}'),
-    ('(Zhu and Lu, 2026)', r'~\cite{zhu2026}'),
-    ('(Su et al., 2026)', r'~\cite{su2026}'),
-    ('(Bates et al., 2021)', r'~\cite{bates2021}'),
-    ('(Jin and Ren, 2024)', r'~\cite{jin2024jomi}'),
-    ('(Akgül et al., 2025)', r'~\cite{akgul2025}'),
-    ('(Akg\\"ul et al., 2025)', r'~\cite{akgul2025}'),
-    ('(Lakkaraju et al., 2017)', r'~\cite{lakkaraju2017}'),
-    ('(Kleinberg et al., 2018)', r'~\cite{kleinberg2018}'),
-    # Narrative (in-sentence) citations: keep author name + ~\cite{key} for numeric elsarticle-num.
-    ('Barber et al. (2023)', r'Barber et al.~\cite{barber2023}'),
-    ('Barber et al. (2021)', r'Barber et al.~\cite{barber2021}'),
-    ('Bundi (2026)', r'Bundi~\cite{bundi2026}'),
-    ('Anchuri (2026)', r'Anchuri~\cite{anchuri2026}'),
-    ('Heimbach et al. (2022)', r'Heimbach et al.~\cite{heimbach2022}'),
-    ('Amini and Feinstein (2026)', r'Amini and Feinstein~\cite{amini2026}'),
-    ('Cha et al. (2026)', r'Cha et al.~\cite{cha2026}'),
+     r'~\citep{vovk2005,lei2018}'),
+    ('(Tibshirani et al., 2019)', r'~\citep{tibshirani2019}'),
+    ('following Tibshirani et al., 2019,', r'following \citet{tibshirani2019},'),
+    ('(Barber et al., 2023)', r'~\citep{barber2023}'),
+    ('(Zhu and Lu, 2026)', r'~\citep{zhu2026}'),
+    ('(Su et al., 2026)', r'~\citep{su2026}'),
+    ('(Bates et al., 2021)', r'~\citep{bates2021}'),
+    ('(Jin and Ren, 2024)', r'~\citep{jin2024jomi}'),
+    ('(Akgül et al., 2025)', r'~\citep{akgul2025}'),
+    ('(Akg\\"ul et al., 2025)', r'~\citep{akgul2025}'),
+    ('(Lakkaraju et al., 2017)', r'~\citep{lakkaraju2017}'),
+    ('(Kleinberg et al., 2018)', r'~\citep{kleinberg2018}'),
+    # Narrative (in-sentence) citations via \citet{key} for author-year elsarticle-harv.
+    ('Barber et al. (2023)', r'\citet{barber2023}'),
+    ('Barber et al. (2021)', r'\citet{barber2021}'),
+    ('Bundi (2026)', r'\citet{bundi2026}'),
+    ('Anchuri (2026)', r'\citet{anchuri2026}'),
+    ('Heimbach et al. (2022)', r'\citet{heimbach2022}'),
+    ('Amini and Feinstein (2026)', r'\citet{amini2026}'),
+    ('Cha et al. (2026)', r'\citet{cha2026}'),
 ]
 
 
@@ -84,8 +85,8 @@ def clean_escapes(s):
                  (r'\\#', r'\#'), (r'\\$', r'\$'), (r'\\{', r'\{'),
                  (r'\\}', r'\}')):
         s = s.replace(a, b)
-    # Remove any accidental space right before ~\cite
-    s = re.sub(r' +~\\cite\{', r'~\\cite{', s)
+    # Remove any accidental space right before ~\cite / ~\citep
+    s = re.sub(r' +~\\cite(p|t|alt|alp)?\{', r'~\\cite\1{', s)
     return s
 
 
@@ -250,7 +251,6 @@ def main():
         s = s.replace(a_alt, b)
         s = s.replace(a, b)
 
-    s = s.replace(r'\citet{', r'\cite{').replace(r'\citep{', r'\cite{')
     s = clean_escapes(s)
 
     # Verify zero unmapped parenthetical (Author..., 19xx/20xx) citations remain.
@@ -260,7 +260,7 @@ def main():
 
     p.write_text(s)
 
-    # Postprocess appendices and tables cleanly for elsarticle-num.
+    # Postprocess appendices and tables cleanly for elsarticle-harv (author-year).
     for tex in list(out.glob('appendix-*.tex')) + list((out / 'tables').glob('*.tex')):
         txt = tex.read_text()
         if tex.name.startswith(('appendix-a', 'appendix-b')):
@@ -275,14 +275,13 @@ def main():
                         txt = txt.replace(match.group(0), '\\' + command + '{' + tag + '}', 1)
         if tex.parent.name == 'tables' and tex.name != 'table-positioning.tex':
             txt = normalize_nn_table(tex.name, txt)
-        txt = txt.replace(r'\citealp{', r'\cite{').replace(r'\citet{', r'\cite{').replace(r'\citep{', r'\cite{')
         txt = clean_escapes(txt)
         tex.write_text(txt)
 
     # Verify bibliography coverage (all refs.bib keys cited in main body.tex).
     bib_keys = set(re.findall(r'(?m)^@\w+\{([^,\s]+),', (out / 'refs.bib').read_text()))
     cited_main = set()
-    for m in re.findall(r'\\cite\{([^}]+)\}', s):
+    for m in re.findall(r'\\cite(?:p|t|alt|alp)?\{([^}]+)\}', s):
         for k in m.split(','):
             cited_main.add(k.strip())
     missing_from_bib = cited_main - bib_keys

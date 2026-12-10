@@ -15,7 +15,7 @@ third-party raw market data, and event-level real-path tables that cannot be red
 - `paper/main-nn.md`: unique Markdown manuscript source.
 - `paper/latex/nn/`: Elsevier `elsarticle` LaTeX sources (`main-nn.tex`, `main-nn-supp.tex`,
   `abstract.tex`, `body.tex`, `appendix-*.tex`, `tables/*.tex`, `elsarticle.cls`,
-  `elsarticle-num.bst`, and `refs.bib`).
+  `elsarticle-harv.bst`, and `refs.bib`).
 - `paper/figures/nn/`: delivered 300 dpi figure PDFs/PNGs and provenance sidecar JSONs.
 - `paper/tables/`: Markdown table sources, `number-sources.md`, and `m3-derived.json`.
 - `paper/nn-evidence-map.md`, `paper/audit-m5.md`, `paper/citation-map-m4.md`: evidence and citation maps.

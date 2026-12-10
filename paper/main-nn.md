@@ -1,6 +1,6 @@
 # Regime-Dependent Off-Policy Evaluation: Identifiability, Coverage Boundaries, and Conformal-Gated Neural Calibration
 
-> **Neural Networks draft status**: v1.4 candidate (2026-12-10). **当前为候选版，未完成独立复核，不得视为合格/可提交/submission-ready。** Author-side remediation of the v1.3 OpenCode independent review (`drafts/review-2026-12-09-nn-v13-opencode-scope{12,3a1,3a2,3b1,3b2,3c1,3c2}-report.md`) plus user-approved title and abstract alignment to the Route A neural conformal calibration scope: supplement typography and panel-heading spacing, figure marker clearances, appendix cross-reference and remark numbering, bibliography duplication, provenance labels, and build gates. Historical TNNLS and SCIS sources/PDFs are untouched. This author-side revision does not produce a PASS.
+> **Neural Networks draft status**: v1.5 candidate (2026-12-10). **当前为候选版，未完成独立复核，不得视为合格/可提交/submission-ready。** Author-side compliance upgrade from v1.4b (which passed Kimi internal Scopes 1, 2, and all 5 Scope 3 partitions): switches citation/bibliography style to official *Neural Networks* author-year alphabetical (`elsarticle-harv.bst` with `\citep`/`\citet`) and aligns the end-of-manuscript Funding (sponsor-role sentence + bracketed grant number), Data Availability (Option C live GitHub URL), and Generative AI (`Kimi`) declarations with the official Guide for Authors. Title, abstract, keywords, body prose, proofs, figures, and all numerical results are unchanged from v1.4b. Historical TNNLS and SCIS sources/PDFs are untouched. This author-side revision does not produce a PASS.
 
 ---
 
@@ -935,7 +935,7 @@ information limit. Weighted conformal prediction (Tibshirani et al., 2019) corre
 
 Market-making and execution models with latent liquidity or information
 asymmetries have been studied (Chevalier et al., 2024, 2025; Barucci et al.,
-2025), as has non-stationarity in reinforcement learning (Akgül et al., 2025).
+2026), as has non-stationarity in reinforcement learning (Akgül et al., 2025).
 Our question is whether the observation model is estimable from passive logs
 and what coverage remains when it is weakly identified.
 
@@ -960,6 +960,5 @@ Theorem~1 identifies policy value under regime-dependent observation, with I5 an
 ---
 
 ## Open items for Neural Networks submission
-- v1.4 is an author-side remediation candidate closing the 2 MAJOR and the MINOR findings of the v1.3 OpenCode seven-part independent review (Scope 3C-1 MAJOR-1/MAJOR-2, Scope 1 stale-version MINOR, Scope 3A-1 `fig9` marker MINORs, Scope 3A-2 duplicate arXiv MINOR, Scope 3B-1 and Scope 3B-2 MINORs), together with a user-approved title update and four-point abstract refinement before Kimi independent review. Items recorded as written exceptions: Scope 3C-2 pre-existing MINOR/NOTE items, the seven inert code-hygiene MINORs (`m19`, `m20`, `m23`--`m27`), and the Scope 3A-1 NOTEs (noting that the abstract word-count exception is superseded by the refined 247-word abstract).
-- Open author-confirmation item: the historical `mapie` version (1.5.0) quoted in Appendix C.1 could not be verified from any artifact in this repository; the current environment resolves `mapie` 1.6.0, which Appendix C.1 now states explicitly.
-- Next: fresh read-only independent review of the v1.4 candidate (reviewer = Kimi, per the author's assignment; this author-side session does not review its own changes). No author-side check in this revision constitutes a PASS or submission-ready decision.
+- v1.5 upgrades v1.4b (internal 3-scope Kimi PASS) to *Neural Networks* author-year alphabetical citations (`elsarticle-harv.bst`), adds the Funding sponsor-role disclosure, embeds the live Option C GitHub repository URL (`https://github.com/liangpeili/nn-regime-dependent-ope`, tag `nn-v1.5-2026-12-10`), and specifies `Kimi` in the Generative AI declaration.
+- Next: fresh read-only independent Kimi verification of v1.5 (confirming 0 errors/warnings, alphabetical APA citations/references, updated declarations, and full visual/page-break compliance) before refreshing `review-matrix.json`, the submission package (including editable LaTeX sources and `Figure_1.pdf`--`Figure_8.pdf`), and the `nn-v1.5-2026-12-10` GitHub release tag.
