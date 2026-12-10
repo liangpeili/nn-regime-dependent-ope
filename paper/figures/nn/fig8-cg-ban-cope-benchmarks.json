@@ -1,0 +1,22 @@
+{
+  "figure": "fig8-cg-ban-cope-benchmarks",
+  "canvas_in": [
+    6.2,
+    2.3
+  ],
+  "png_dpi": 300,
+  "png_dimensions": [
+    1860,
+    690
+  ],
+  "sha256": {
+    "generator": "66506360069f1e48c90b3933c143479a26b479359ff205e574f60a4f1251aca5",
+    "pdf": "96ea2db85b93a22a4c6dbbe969b4c5eeb04003ec3f4de694630e8bbd34dbabe3",
+    "png": "2f6b90b5c8d4109c4430b0113dc472fad216d64e34f5ec922b3ca0fb642ba341",
+    "inputs": {
+      "results/amm_neural_branch_study.json": "4efddb5045f42156eed66c72fe4203ff1729e65ab0da6f286aea61497c71689f",
+      "results/gym_sensor_pomdp_ope.json": "4da11d974957aa87ff8e9b9a2b05eba1c28b48928bdc9e1fcc402dff647f9c81",
+      "results/auc_phase_transition_study.json": "3397cfc02bacdb7714ddd6442b2152ddbe3e0a16fcd0e7f048602eaaf1ec4296"
+    }
+  }
+}

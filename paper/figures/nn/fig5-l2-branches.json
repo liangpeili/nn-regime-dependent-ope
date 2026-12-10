@@ -1,0 +1,20 @@
+{
+  "figure": "fig5-l2-branches",
+  "canvas_in": [
+    3.6,
+    1.42
+  ],
+  "png_dpi": 300,
+  "png_dimensions": [
+    1013,
+    672
+  ],
+  "sha256": {
+    "generator": "b712a37cd6f8607bc57d0a1b549008c17e0cc9e86203b34cf7e49885af3a0e89",
+    "pdf": "ec662165bd8fd3168dfd105c0ad7865d001ca13e4e3a01ce123fce7a708b5572",
+    "png": "a7f6ce0f1f6cbe57a0185ac72fc15dae008b48d1fec57fbfb062f23c9556cdfd",
+    "inputs": {
+      "results/policy_value_check.json": "f049f81c30ab79c41d1ad36a2d2cfd4f2e94e074e7f95f3ae9de20a7753ce2c6"
+    }
+  }
+}

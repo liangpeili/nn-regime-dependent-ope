@@ -1,0 +1,121 @@
+% =====================================================================
+% P1 Appendix A.7 --- Formal Proof of Proposition 3 (BS-NCQR-Union and
+% CG-BAN-COPE: Conformal-Gated Branch-Aware Neural Conformal OPE).
+% =====================================================================
+
+\subsection{Proof of Proposition~3}\label{app:a7}
+
+\noindent\textbf{Branch-aware neural conformal calibration and conformal gating.}
+
+\paragraph{Setup and notation}
+Let $D_{\mathrm{train}}$, $D_{\mathrm{cal}}=\{(X_i,Y_i,B_i)\}_{i=1}^n$, and a test draw $(X_{\mathrm{test}},Y_{\mathrm{test}},B_{\mathrm{test}})$ satisfy the independence and within-branch exchangeability assumptions of Proposition~3:
+(i) $D_{\mathrm{train}}$ is independent of $(D_{\mathrm{cal}},(X_{\mathrm{test}},Y_{\mathrm{test}},B_{\mathrm{test}}))$; and
+(ii) conditional on $B_{\mathrm{test}}=b$ and the branch index set $\{i\in\{1,\dots,n\}:B_i=b\}$ of cardinality $n_b$, the $n_b+1$ pairs
+\[
+\{(X_i,Y_i):B_i=b\}\cup\{(X_{\mathrm{test}},Y_{\mathrm{test}})\}
+\]
+are exchangeable. All neural predictors $(\hat\ell_0,\hat u_0)$, $(\hat\ell_1,\hat u_1)$, and $\hat p_1:\mathbb{R}^d\to(0,1)$ are fitted exclusively on $D_{\mathrm{train}}$, so conditioning on $D_{\mathrm{train}}$ treats them as fixed measurable functions without disturbing within-branch exchangeability on $D_{\mathrm{cal}}^{(b)}\cup\{(X_{\mathrm{test}},Y_{\mathrm{test}})\}$.
+
+For each branch $b\in\{0,1\}$ and any miscoverage level $\beta\in(0,1)$, define the branch-specific conformalized quantile regression (CQR) nonconformity score
+\[
+S_i^{(b)} \;=\; \max\bigl(\hat\ell_b(X_i)-Y_i,\; Y_i-\hat u_b(X_i)\bigr),
+\qquad i\in D_{\mathrm{cal}}^{(b)},
+\]
+let $k(n_b,\beta)=\lceil (n_b+1)(1-\beta)\rceil$, and define $\hat q_b(\beta)$ as the $k(n_b,\beta)$-th smallest value among $\{S_i^{(b)}:i\in D_{\mathrm{cal}}^{(b)}\}$ if $k(n_b,\beta)\le n_b$, and $\hat q_b(\beta)=+\infty$ otherwise. Set
+\[
+C_b^{\mathrm{NCQR}}(x;\beta) \;=\; \bigl[\hat\ell_b(x)-\hat q_b(\beta),\; \hat u_b(x)+\hat q_b(\beta)\bigr],
+\]
+with the convention $[\cdot-\infty,\,\cdot+\infty]=\mathbb{R}$ when $\hat q_b(\beta)=+\infty$.
+
+\paragraph{Lemma~A.7.1 (Standard finite-sample order-statistic bound)}
+Let $V_1,\dots,V_m,V_{\mathrm{test}}$ be exchangeable real-valued random variables, and for $\beta\in(0,1)$ set $k=\lceil (m+1)(1-\beta)\rceil$. Let $\hat v = V_{(k)}$ if $k\le m$ and $\hat v=+\infty$ if $k>m$. Then
+\[
+\Pr(V_{\mathrm{test}}\le \hat v) \;\ge\; 1-\beta,
+\qquad\text{equivalently}\qquad
+\Pr(V_{\mathrm{test}} > \hat v) \;\le\; \beta.
+\]
+\begin{proof}
+If $k>m$, then $\hat v=+\infty$ and $\Pr(V_{\mathrm{test}}\le \hat v)=1\ge 1-\beta$. Suppose $k\le m$. By exchangeability, the rank of $V_{\mathrm{test}}$ among $\{V_1,\dots,V_m,V_{\mathrm{test}}\}$ (breaking ties uniformly at random) is uniform on $\{1,\dots,m+1\}$, and the event $\{V_{\mathrm{test}}\le V_{(k)}\}$ contains the event that $V_{\mathrm{test}}$ is among the $k$ smallest values (including all ties at $V_{(k)}$). Therefore $\Pr(V_{\mathrm{test}}\le \hat v)\ge k/(m+1)\ge 1-\beta$~\cite{vovk2005,lei2018}.
+\end{proof}
+
+\paragraph{Proof of Proposition~3(a) (\texttt{BS-NCQR-Union})}
+\begin{proof}
+Condition on $D_{\mathrm{train}}$, $B_{\mathrm{test}}=b$, and $n_b$. Since $(\hat\ell_b,\hat u_b)$ is fixed given $D_{\mathrm{train}}$, the scores $\{S_i^{(b)}:i\in D_{\mathrm{cal}}^{(b)}\}\cup\{S_{\mathrm{test}}^{(b)}\}$ are exchangeable. Notice that $Y_{\mathrm{test}}\in C_b^{\mathrm{NCQR}}(X_{\mathrm{test}};\alpha)$ holds if and only if $S_{\mathrm{test}}^{(b)}\le \hat q_b(\alpha)$. By Lemma~A.7.1 with $m=n_b$ and $\beta=\alpha$,
+\[
+\Pr\bigl(Y_{\mathrm{test}}\in C_b^{\mathrm{NCQR}}(X_{\mathrm{test}};\alpha)\mid B_{\mathrm{test}}=b,\, n_b,\, D_{\mathrm{train}}\bigr)\;\ge\; 1-\alpha.
+\]
+Because the convex hull of the union satisfies $C_b^{\mathrm{NCQR}}(x;\alpha)\subseteq \mathrm{conv}\bigl(C_0^{\mathrm{NCQR}}(x;\alpha)\cup C_1^{\mathrm{NCQR}}(x;\alpha)\bigr)=C_{\cup}^{\mathrm{NCQR}}(x)$ deterministically for every $x$, monotonicity of probability and taking expectation over $(n_b,D_{\mathrm{train}})$ yield
+\[
+\Pr\bigl(Y_{\mathrm{test}}\in C_{\cup}^{\mathrm{NCQR}}(X_{\mathrm{test}})\mid B_{\mathrm{test}}=b\bigr)\;\ge\; 1-\alpha
+\qquad \forall\, b\in\{0,1\}.
+\]
+\end{proof}
+
+\paragraph{Proof of Proposition~3(b) (\texttt{CG-BAN-COPE})}
+\begin{proof}
+Fix a pre-specified budget split $\alpha_{\mathrm{gate}}\in(0,\alpha)$ and $\alpha_{\mathrm{cal}}=\alpha-\alpha_{\mathrm{gate}}>0$. On $D_{\mathrm{cal}}^{(1)}$, define the gate nonconformity scores $U_i = -\hat p_1(X_i)$ for $i\in D_{\mathrm{cal}}^{(1)}$ and $U_{\mathrm{test}} = -\hat p_1(X_{\mathrm{test}})$. Let $k_{\mathrm{gate}}=\lceil (n_1+1)(1-\alpha_{\mathrm{gate}})\rceil$, let $\hat u = U_{(k_{\mathrm{gate}})}$ if $k_{\mathrm{gate}}\le n_1$ and $\hat u=+\infty$ otherwise, and set $\hat\tau_1 = -\hat u$ (so $\hat\tau_1=-\infty$ when $k_{\mathrm{gate}}>n_1$). Recall the gated prediction set
+\[
+C_{\mathrm{gate}}(x) \;=\;
+\begin{cases}
+C_0^{\mathrm{NCQR}}(x;\alpha), & \text{if } \hat p_1(x) < \hat\tau_1,\\
+\mathrm{conv}\bigl(C_0^{\mathrm{NCQR}}(x;\alpha)\cup C_1^{\mathrm{NCQR}}(x;\alpha_{\mathrm{cal}})\bigr), & \text{if } \hat p_1(x) \ge \hat\tau_1.
+\end{cases}
+\]
+
+\emph{Branch $B=0$.} For every $x\in\mathbb{R}^d$, both cases of the definition satisfy $C_0^{\mathrm{NCQR}}(x;\alpha)\subseteq C_{\mathrm{gate}}(x)$ deterministically. Applying Lemma~A.7.1 to $S^{(0)}$ at level $\alpha$ gives
+\[
+\Pr\bigl(Y_{\mathrm{test}}\in C_{\mathrm{gate}}(X_{\mathrm{test}})\mid B_{\mathrm{test}}=0\bigr)
+\;\ge\;
+\Pr\bigl(Y_{\mathrm{test}}\in C_0^{\mathrm{NCQR}}(X_{\mathrm{test}};\alpha)\mid B_{\mathrm{test}}=0\bigr)
+\;\ge\; 1-\alpha,
+\]
+with no budget loss on branch~$0$.
+
+\emph{Branch $B=1$.} Condition on $D_{\mathrm{train}}$, $B_{\mathrm{test}}=1$, and $n_1$. Define the two failure events
+\[
+E_{\mathrm{gate}} \;=\; \{\hat p_1(X_{\mathrm{test}}) < \hat\tau_1\} \;=\; \{U_{\mathrm{test}} > \hat u\},
+\qquad
+E_{\mathrm{cal}} \;=\; \{Y_{\mathrm{test}}\notin C_1^{\mathrm{NCQR}}(X_{\mathrm{test}};\alpha_{\mathrm{cal}})\}.
+\]
+On the complement $E_{\mathrm{gate}}^c \cap E_{\mathrm{cal}}^c$, we have $\hat p_1(X_{\mathrm{test}})\ge \hat\tau_1$ (hence $C_1^{\mathrm{NCQR}}(X_{\mathrm{test}};\alpha_{\mathrm{cal}})\subseteq C_{\mathrm{gate}}(X_{\mathrm{test}})$) and $Y_{\mathrm{test}}\in C_1^{\mathrm{NCQR}}(X_{\mathrm{test}};\alpha_{\mathrm{cal}})$, which implies $Y_{\mathrm{test}}\in C_{\mathrm{gate}}(X_{\mathrm{test}})$. Equivalently,
+\[
+\{Y_{\mathrm{test}}\notin C_{\mathrm{gate}}(X_{\mathrm{test}})\} \;\subseteq\; E_{\mathrm{gate}} \cup E_{\mathrm{cal}}.
+\]
+Because $\hat p_1$ and $(\hat\ell_1,\hat u_1)$ are fixed given $D_{\mathrm{train}}$, both $\{U_i:i\in D_{\mathrm{cal}}^{(1)}\}\cup\{U_{\mathrm{test}}\}$ and $\{S_i^{(1)}:i\in D_{\mathrm{cal}}^{(1)}\}\cup\{S_{\mathrm{test}}^{(1)}\}$ are exchangeable families. Applying Lemma~A.7.1 separately to $U$ at level $\alpha_{\mathrm{gate}}$ and to $S^{(1)}$ at level $\alpha_{\mathrm{cal}}$, and combining by the union bound (which requires no independence between $E_{\mathrm{gate}}$ and $E_{\mathrm{cal}}$ and no calibration or consistency property of $\hat p_1$),
+\[
+\begin{aligned}
+\Pr\bigl(Y_{\mathrm{test}}\notin C_{\mathrm{gate}}(X_{\mathrm{test}}) &\mid B_{\mathrm{test}}=1,\, n_1,\, D_{\mathrm{train}}\bigr) \\
+&\le \Pr\bigl(E_{\mathrm{gate}}\mid B_{\mathrm{test}}=1,\, n_1,\, D_{\mathrm{train}}\bigr)
++ \Pr\bigl(E_{\mathrm{cal}}\mid B_{\mathrm{test}}=1,\, n_1,\, D_{\mathrm{train}}\bigr) \\
+&\le \alpha_{\mathrm{gate}}+\alpha_{\mathrm{cal}} \;=\; \alpha.
+\end{aligned}
+\]
+Taking expectation over $(n_1,D_{\mathrm{train}})$ yields $\Pr(Y_{\mathrm{test}}\in C_{\mathrm{gate}}(X_{\mathrm{test}})\mid B_{\mathrm{test}}=1)\ge 1-\alpha$.
+\end{proof}
+
+\paragraph{Proof of Proposition~3(c) (Graceful degradation under uninformative classifiers)}
+\begin{proof}
+Let $C_{\cup,\mathrm{cal}}(x)=\mathrm{conv}(C_0^{\mathrm{NCQR}}(x;\alpha)\cup C_1^{\mathrm{NCQR}}(x;\alpha_{\mathrm{cal}}))$ denote the $\alpha_{\mathrm{cal}}$-conservative full branch-union. Since $\alpha_{\mathrm{cal}}<\alpha$, the stricter branch-1 calibration level gives $C_1^{\mathrm{NCQR}}(x;\alpha_{\mathrm{cal}})\supseteq C_1^{\mathrm{NCQR}}(x;\alpha)$ and therefore $C_{\cup,\mathrm{cal}}(x)\supseteq C_\cup^{\mathrm{NCQR}}(x)$; the degraded union is weakly wider than the ungated \texttt{BS-NCQR-Union}.
+\begin{itemize}
+\item If $\hat p_1(x)\equiv c$ is constant, then $U_i\equiv -c$ on $D_{\mathrm{cal}}^{(1)}$, so $\hat\tau_1 = c$ whenever $k_{\mathrm{gate}}\le n_1$ (and $\hat\tau_1=-\infty$ if $k_{\mathrm{gate}}>n_1$). Thus $\hat p_1(x)\ge \hat\tau_1$ holds for every $x$, and $C_{\mathrm{gate}}(x)=C_{\cup,\mathrm{cal}}(x)$ deterministically while preserving both $1-\alpha$ coverage bounds from part~(b).
+\item Suppose instead that pre-decision features carry no branch signal ($B\perp X$, which implies $\hat p_1(X)\perp B$ given $D_{\mathrm{train}}$ for any trained classifier $\hat p_1$), or that $\hat p_1$ is replaced by an externally randomized score $\tilde p_1\perp(X,Y,B)$ identically distributed across calibration and test. Then, conditional on $(D_{\mathrm{train}},n_1)$, the test score $U_{\mathrm{test}}=-\hat p_1(X_{\mathrm{test}})$ (or $-\tilde p_1$) is exchangeable with $\{U_i:i\in D_{\mathrm{cal}}^{(1)}\}$ under \emph{both} $B_{\mathrm{test}}=0$ and $B_{\mathrm{test}}=1$. Applying Lemma~A.7.1 gives
+\[
+\Pr\bigl(\hat p_1(X_{\mathrm{test}})\ge \hat\tau_1 \mid B_{\mathrm{test}}=b\bigr)
+\;=\; \Pr\bigl(U_{\mathrm{test}}\le \hat u \mid B_{\mathrm{test}}=b\bigr)
+\;\ge\; 1-\alpha_{\mathrm{gate}}
+\qquad \forall\, b\in\{0,1\}.
+\]
+Hence the gate automatically opens on at least $1-\alpha_{\mathrm{gate}}$ of inputs in expectation (e.g., $\ge 98\%$ at $\alpha_{\mathrm{gate}}=0.02$), reverting safely to $C_{\cup,\mathrm{cal}}(X_{\mathrm{test}})$ with zero coverage collapse.
+\end{itemize}
+\end{proof}
+
+\paragraph{Remark~A.7.1 (Branch-$0$ width identity and lower-tail separation)}
+For every $x\in\mathbb{R}^d$, define the branch-$1$ width inflation $\Delta w(x)=\mathrm{len}(C_{\cup,\mathrm{cal}}(x))-\mathrm{len}(C_0^{\mathrm{NCQR}}(x;\alpha))\ge 0$. By construction, $\mathrm{len}(C_{\mathrm{gate}}(x)) = \mathrm{len}(C_0^{\mathrm{NCQR}}(x;\alpha)) + \mathbf{1}\{\hat p_1(x)\ge \hat\tau_1\}\,\Delta w(x)$, so conditional on $B_{\mathrm{test}}=0$,
+\[
+\begin{aligned}
+\mathbb{E}\bigl[\mathrm{len}(C_{\mathrm{gate}}(X_{\mathrm{test}})) \mid B_{\mathrm{test}}=0\bigr]
+&\;=\; \mathbb{E}\bigl[\mathrm{len}(C_0^{\mathrm{NCQR}}(X_{\mathrm{test}};\alpha)) \mid B_{\mathrm{test}}=0\bigr] \\
+&\quad +\; \mathbb{E}\bigl[\mathbf{1}\{\hat p_1(X_{\mathrm{test}})\ge \hat\tau_1\}\,\Delta w(X_{\mathrm{test}}) \mid B_{\mathrm{test}}=0\bigr].
+\end{aligned}
+\]
+Selective width reduction over the ungated union therefore requires \emph{lower-tail separation at true-positive rate $1-\alpha_{\mathrm{gate}}$}---specifically, a small false-positive gate rate $\Pr(\hat p_1(X_{\mathrm{test}})\ge \hat\tau_1\mid B_{\mathrm{test}}=0)$ where $\hat\tau_1$ estimates the lower $\alpha_{\mathrm{gate}}$-quantile of $\hat p_1(X)\mid B=1$---together with nontrivial branch-$1$ width inflation $\Delta w(X)$ and nontrivial $B=0$ prevalence. High global $\mathrm{AUC}(\hat p_1)$ alone is not sufficient: if a fraction strictly exceeding $\alpha_{\mathrm{gate}}$ of $B=1$ scores lies below the $B=0$ support, $\hat\tau_1$ falls below the $B=0$ support and the gate remains open on all $B=0$ inputs even when global AUC is close to one.

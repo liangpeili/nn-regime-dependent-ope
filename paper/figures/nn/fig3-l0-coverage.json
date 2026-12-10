@@ -1,0 +1,21 @@
+{
+  "figure": "fig3-l0-coverage",
+  "canvas_in": [
+    3.75,
+    1.26
+  ],
+  "png_dpi": 300,
+  "png_dimensions": [
+    1050,
+    511
+  ],
+  "sha256": {
+    "generator": "b712a37cd6f8607bc57d0a1b549008c17e0cc9e86203b34cf7e49885af3a0e89",
+    "pdf": "20c8a3516dfef861315ef157811064115b211434de1f0cee09c588a7e34ac459",
+    "png": "bfd360e9a5a96eea7379401c80b81965786b1418daee417d4d8b89a62900d509",
+    "inputs": {
+      "results/coverage_gap_naive_global.json": "fda64a44114c001ba0f00ea101aafd2bca5c08ed3437b424067b10d20f6ed8e3",
+      "results/coverage_gap_exp1_mondrian.json": "3f0266bbf6bcc59c425bb2452df6fa956ce7456e00af55401a46a6d983e1ab7b"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "kind": "neural_conformal_ope_self_test",
+  "date": "2026-12-09",
+  "config": {
+    "architecture": {
+      "hidden_layers": 2,
+      "hidden_width": 64,
+      "normalization": "LayerNorm",
+      "activation": "ReLU",
+      "optimizer": "AdamW",
+      "learning_rate": 0.003,
+      "weight_decay": 0.0001,
+      "batch": "full",
+      "gradient_norm_clipping": 5.0
+    },
+    "n_repeats": 200,
+    "train_n": 360,
+    "cal_n": 300,
+    "test_n": 400,
+    "epochs": 45,
+    "alpha": 0.1,
+    "alpha_gate": 0.02,
+    "seed_ranges": {
+      "data": "910000..910000+n_repeats-1",
+      "training": "12000..12000+n_repeats-1",
+      "random_p1_cal": "920000..920000+n_repeats-1",
+      "random_p1_test": "930000..930000+n_repeats-1"
+    }
+  },
+  "all_pass": true,
+  "checks": {
+    "finite_sample_coverage": {
+      "pass": true,
+      "coverage_mean": {
+        "Scalar-Branch-Union": {
+          "0": 0.996065378279807,
+          "1": 0.9074404930273781
+        },
+        "BS-NCQR-Union": {
+          "0": 0.9781751195964913,
+          "1": 0.9208971495317206
+        },
+        "CG-BAN-COPE": {
+          "0": 0.96497107940434,
+          "1": 0.9284644208707448
+        }
+      }
+    },
+    "random_p1_graceful_degradation": {
+      "pass": true,
+      "cg_b1_coverage_mean": 0.9268355846898529,
+      "random_auc_mean": 0.5012276885767858,
+      "random_gate_rate_mean": 0.9843000000000001
+    },
+    "informative_p1_width_reduction": {
+      "pass": true,
+      "auc_mean": 0.8635877158081585,
+      "cg_width_ratio": {
+        "Scalar-Branch-Union": {
+          "mean": 0.9606134768635877,
+          "mc_se": 0.009094511020455763,
+          "ci95_upper": 0.9784387184636809
+        },
+        "BS-NCQR-Union": {
+          "mean": 0.9637413850265533,
+          "mc_se": 0.005314626173975539,
+          "ci95_upper": 0.9741580523275454
+        }
+      }
+    },
+    "test_y_leakage_negative_control": {
+      "pass": true,
+      "protocol": "end_to_end_fit_calibrate_predict_after_test_y_and_branch_mutation",
+      "mutated_test_y": 99999.00410955647,
+      "mutated_test_branch": 1,
+      "model_hash_before": "acc6060e1a377e3971326b15367da4d0109eaf4aeab9448ffcaa3c012dce67ae",
+      "model_hash_after": "acc6060e1a377e3971326b15367da4d0109eaf4aeab9448ffcaa3c012dce67ae",
+      "weights_byte_identical": true,
+      "calibration_exactly_unchanged": true,
+      "intervals_exactly_unchanged": true
+    }
+  },
+  "elapsed_seconds": 42.32721495628357
+}

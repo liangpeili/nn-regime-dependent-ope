@@ -1,0 +1,19 @@
+{
+  "figure": "fig0-observation-boundary",
+  "conceptual": true,
+  "canvas_in": [
+    6.5,
+    3.15
+  ],
+  "png_dpi": 300,
+  "png_dimensions": [
+    1541,
+    757
+  ],
+  "sha256": {
+    "generator": "b712a37cd6f8607bc57d0a1b549008c17e0cc9e86203b34cf7e49885af3a0e89",
+    "pdf": "4f6161269f3d092034b3d7376549368e5a52a40d9bc0c53e86679144db286ee2",
+    "png": "8c5b7c1244578f3c445846c2ea7429a351e63efec7aaed51c5ce00ce836c14d9",
+    "inputs": {}
+  }
+}

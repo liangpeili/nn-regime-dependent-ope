@@ -1,0 +1,22 @@
+{
+  "figure": "fig9-auc-phase-transition",
+  "canvas_in": [
+    5.8,
+    2.35
+  ],
+  "png_dpi": 300,
+  "png_dimensions": [
+    1740,
+    705
+  ],
+  "sha256": {
+    "generator": "66506360069f1e48c90b3933c143479a26b479359ff205e574f60a4f1251aca5",
+    "pdf": "cb5816994d663a6af77940736c5aad4731f28072c9dd7397dd5d704158bec6f9",
+    "png": "359e7ba493e3d7a311db4b12a39a188dfaa659113bbdedb31435ca71b7dfb910",
+    "inputs": {
+      "results/amm_neural_branch_study.json": "4efddb5045f42156eed66c72fe4203ff1729e65ab0da6f286aea61497c71689f",
+      "results/gym_sensor_pomdp_ope.json": "4da11d974957aa87ff8e9b9a2b05eba1c28b48928bdc9e1fcc402dff647f9c81",
+      "results/auc_phase_transition_study.json": "3397cfc02bacdb7714ddd6442b2152ddbe3e0a16fcd0e7f048602eaaf1ec4296"
+    }
+  }
+}

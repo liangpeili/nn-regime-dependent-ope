@@ -1,0 +1,20 @@
+{
+  "figure": "fig4-l1-boundary",
+  "canvas_in": [
+    3.5,
+    1.41
+  ],
+  "png_dpi": 300,
+  "png_dimensions": [
+    990,
+    690
+  ],
+  "sha256": {
+    "generator": "b712a37cd6f8607bc57d0a1b549008c17e0cc9e86203b34cf7e49885af3a0e89",
+    "pdf": "19c712fc0d8f56b5559b9a3657fa4983c1463daf7b5191d0c1bb4c7a7a62842e",
+    "png": "4778dc45866ad81ebf37d53c700c5069a7bddc86be31fa7cbd2eb645a46d1cb4",
+    "inputs": {
+      "results/trajectory_value_check.json": "370c8172c1819902de4acab3d4c2b3515caa30c5b2cd32dafceee14f0c5dd41d"
+    }
+  }
+}

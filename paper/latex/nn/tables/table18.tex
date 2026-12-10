@@ -1,0 +1,86 @@
+\begingroup
+\centering
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\par\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Gate-budget sensitivity, LORO missing-outage shift, and cross-duration transfer}
+\label{tab:18}
+\par\medskip\textbf{Panel A. CG-BAN-COPE with frozen predictors and varied Gate budget}
+
+
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Benchmark & $\alpha_{\mathrm{gate}}$ & B0 & B1 & Width & /Scalar & Gate \\
+\midrule
+Pendulum-v1 & 0.01 & 0.8943 & 0.9053 & 0.833 & 0.492$\times$ & 0.455 \\
+Pendulum-v1 & 0.02 & 0.8883 & 0.9038 & 0.757 & 0.447$\times$ & 0.396 \\
+Pendulum-v1 & 0.03 & 0.8872 & 0.8947 & 0.751 & 0.444$\times$ & 0.379 \\
+Pendulum-v1 & 0.05 & 0.8839 & 0.8992 & 0.759 & 0.448$\times$ & 0.364 \\
+Acrobot-v1 & 0.01 & 0.9636 & 0.9818 & 1.530 & 0.963$\times$ & 0.995 \\
+Acrobot-v1 & 0.02 & 0.9630 & 0.9833 & 1.548 & 0.975$\times$ & 0.986 \\
+Acrobot-v1 & 0.03 & 0.9620 & 0.9803 & 1.570 & 0.989$\times$ & 0.969 \\
+Acrobot-v1 & 0.05 & 0.9587 & 0.9864 & 1.648 & 1.038$\times$ & 0.900 \\
+AMM Wide & 0.01 & 0.9560 & 0.9185 & 0.002150 & 0.834$\times$ & 0.985 \\
+AMM Wide & 0.02 & 0.9550 & 0.9185 & 0.002178 & 0.844$\times$ & 0.977 \\
+AMM Wide & 0.03 & 0.9545 & 0.9107 & 0.002173 & 0.842$\times$ & 0.964 \\
+AMM Wide & 0.05 & 0.9525 & 0.9039 & 0.002228 & 0.864$\times$ & 0.942 \\
+AMM Narrow & 0.01 & 0.9673 & 0.9667 & 0.008159 & 0.990$\times$ & 0.994 \\
+AMM Narrow & 0.02 & 0.9673 & 0.9550 & 0.008115 & 0.985$\times$ & 0.981 \\
+AMM Narrow & 0.03 & 0.9673 & 0.9450 & 0.008071 & 0.979$\times$ & 0.965 \\
+AMM Narrow & 0.05 & 0.9673 & 0.9225 & 0.008071 & 0.979$\times$ & 0.934 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\par\medskip\textbf{Panel B. LORO with the outage regime missing from training and calibration}
+
+
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+Environment & Method & Overall & \makecell{B0 cov.\\(95\% Wilson)} & \makecell{B1 cov.\\(95\% Wilson)} & Width & /Marginal & /Scalar & /BS \\
+\midrule
+Pendulum-v1 & Marginal-NCQR & 0.1760 & \makecell{0.2392\\\relax[0.2203, 0.2593]} & \makecell{0.0015\\\relax[0.0003, 0.0085]} & 0.201 & 1.000$\times$ & 0.127$\times$ & 0.140$\times$ \\
+Pendulum-v1 & Pre-Mondrian-NCQR & 0.5940 & \makecell{0.6125\\\relax[0.5900, 0.6346]} & \makecell{0.5429\\\relax[0.5049, 0.5804]} & +inf & +inf & +inf & +inf \\
+Pendulum-v1 & CovShift-WCP & 1.0000 & \makecell{1.0000\\\relax[0.9979, 1.0000]} & \makecell{1.0000\\\relax[0.9943, 1.0000]} & +inf & +inf & +inf & +inf \\
+Pendulum-v1 & Scalar-Branch-Union & 0.7112 & \makecell{0.9395\\\relax[0.9277, 0.9495]} & \makecell{0.0812\\\relax[0.0628, 0.1044]} & 1.580 & 7.870$\times$ & 1.000$\times$ & 1.105$\times$ \\
+Pendulum-v1 & BS-NCQR-Union & 0.8984 & \makecell{0.9902\\\relax[0.9845, 0.9938]} & \makecell{0.6451\\\relax[0.6080, 0.6806]} & 1.430 & 7.122$\times$ & 0.905$\times$ & 1.000$\times$ \\
+Pendulum-v1 & CG-BAN-COPE & 0.9172 & \makecell{0.9935\\\relax[0.9886, 0.9963]} & \makecell{0.7068\\\relax[0.6711, 0.7401]} & 1.528 & 7.608$\times$ & 0.967$\times$ & 1.068$\times$ \\
+Acrobot-v1 & Marginal-NCQR & 0.6304 & \makecell{0.6908\\\relax[0.6693, 0.7115]} & \makecell{0.4621\\\relax[0.4244, 0.5003]} & 0.937 & 1.000$\times$ & 0.746$\times$ & 0.829$\times$ \\
+Acrobot-v1 & Pre-Mondrian-NCQR & 0.6324 & \makecell{0.6929\\\relax[0.6715, 0.7136]} & \makecell{0.4636\\\relax[0.4259, 0.5018]} & 0.941 & 1.004$\times$ & 0.749$\times$ & 0.833$\times$ \\
+Acrobot-v1 & CovShift-WCP & 1.0000 & \makecell{1.0000\\\relax[0.9979, 1.0000]} & \makecell{1.0000\\\relax[0.9942, 1.0000]} & +inf & +inf & +inf & +inf \\
+Acrobot-v1 & Scalar-Branch-Union & 0.6288 & \makecell{0.6658\\\relax[0.6439, 0.6869]} & \makecell{0.5258\\\relax[0.4876, 0.5636]} & 1.257 & 1.341$\times$ & 1.000$\times$ & 1.112$\times$ \\
+Acrobot-v1 & BS-NCQR-Union & 0.7296 & \makecell{0.7913\\\relax[0.7721, 0.8093]} & \makecell{0.5576\\\relax[0.5195, 0.5950]} & 1.130 & 1.206$\times$ & 0.899$\times$ & 1.000$\times$ \\
+Acrobot-v1 & CG-BAN-COPE & 0.7568 & \makecell{0.8060\\\relax[0.7873, 0.8234]} & \makecell{0.6197\\\relax[0.5821, 0.6559]} & 1.183 & 1.262$\times$ & 0.942$\times$ & 1.047$\times$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\par\medskip\textbf{Panel C. AMM cross-duration transfer, $\tau=81 \rightarrow 2$}
+
+
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+Policy & Method & Overall & \makecell{B0 cov.\\(95\% Wilson)} & \makecell{B1 cov.\\(95\% Wilson)} & Width & /Marginal & /Scalar & /BS \\
+\midrule
+Wide & Marginal-NCQR & 0.7393 & \makecell{0.7221\\\relax[0.7080, 0.7359]} & \makecell{0.7974\\\relax[0.7734, 0.8195]} & 0.026024 & 1.000$\times$ & 0.920$\times$ & 0.837$\times$ \\
+Wide & Pre-Mondrian-NCQR & 0.7391 & \makecell{0.7219\\\relax[0.7077, 0.7356]} & \makecell{0.7974\\\relax[0.7734, 0.8195]} & 0.026074 & 1.002$\times$ & 0.922$\times$ & 0.838$\times$ \\
+Wide & CovShift-WCP & 1.0000 & \makecell{1.0000\\\relax[0.9990, 1.0000]} & \makecell{1.0000\\\relax[0.9967, 1.0000]} & +inf & +inf & +inf & +inf \\
+Wide & Scalar-Branch-Union & 0.6684 & \makecell{0.6723\\\relax[0.6575, 0.6868]} & \makecell{0.6549\\\relax[0.6272, 0.6817]} & 0.028280 & 1.087$\times$ & 1.000$\times$ & 0.909$\times$ \\
+Wide & BS-NCQR-Union & 0.7721 & \makecell{0.7573\\\relax[0.7437, 0.7704]} & \makecell{0.8223\\\relax[0.7993, 0.8432]} & 0.031101 & 1.195$\times$ & 1.100$\times$ & 1.000$\times$ \\
+Wide & CG-BAN-COPE & 0.7500 & \makecell{0.7317\\\relax[0.7177, 0.7453]} & \makecell{0.8120\\\relax[0.7886, 0.8334]} & 0.030816 & 1.184$\times$ & 1.090$\times$ & 0.991$\times$ \\
+Narrow & Marginal-NCQR & 0.9990 & \makecell{1.0000\\\relax[0.9985, 1.0000]} & \makecell{0.9981\\\relax[0.9955, 0.9992]} & 0.068356 & 1.000$\times$ & 0.926$\times$ & 0.920$\times$ \\
+Narrow & Pre-Mondrian-NCQR & 0.9992 & \makecell{1.0000\\\relax[0.9985, 1.0000]} & \makecell{0.9984\\\relax[0.9960, 0.9994]} & 0.068583 & 1.003$\times$ & 0.929$\times$ & 0.923$\times$ \\
+Narrow & CovShift-WCP & 1.0000 & \makecell{1.0000\\\relax[0.9985, 1.0000]} & \makecell{1.0000\\\relax[0.9985, 1.0000]} & +inf & +inf & +inf & +inf \\
+Narrow & Scalar-Branch-Union & 0.8861 & \makecell{0.9043\\\relax[0.8923, 0.9152]} & \makecell{0.8682\\\relax[0.8546, 0.8807]} & 0.073825 & 1.080$\times$ & 1.000$\times$ & 0.993$\times$ \\
+Narrow & BS-NCQR-Union & 0.9990 & \makecell{1.0000\\\relax[0.9985, 1.0000]} & \makecell{0.9981\\\relax[0.9955, 0.9992]} & 0.074332 & 1.087$\times$ & 1.007$\times$ & 1.000$\times$ \\
+Narrow & CG-BAN-COPE & 0.9656 & \makecell{0.9642\\\relax[0.9562, 0.9707]} & \makecell{0.9671\\\relax[0.9594, 0.9733]} & 0.073215 & 1.071$\times$ & 0.992$\times$ & 0.985$\times$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+
+\vspace{0.5em}
+\par\noindent\begin{minipage}{\linewidth}\raggedright{\scriptsize Notes. All panels use nominal coverage 0.90 ($\alpha=0.10$) and 5 training seeds. Panel A changes only calibration Gate budgets; predictors remain frozen. All fits in every panel share one fixed calibration set and one fixed test set. Panel B removes outage from LORO training/calibration while retaining the fixed outage test set. CovShift-WCP has +inf width and width ratios for both environments; Pendulum-v1 Pre-Mondrian-NCQR also has +inf width and ratios on 1,200/2,500 evaluations (B1=0.543). In Acrobot-v1 LORO, Pre-Mondrian-NCQR falls back to q\_marginal on 50\% of test points because their pre-group is absent from calibration. The domain-classifier AUC and density weights are in-sample fits, so infinite weighted intervals are implementation-dependent. LORO diagnostics: Pendulum-v1: AUC=0.861, Gate=1.000; Acrobot-v1: AUC=0.459, Gate=0.964. Panel C fits and calibrates on independent $\tau=81$ splits and evaluates unchanged on the fixed $\tau=2$ test split; CovShift-WCP has +inf width and width ratios for both policies. This is a single confounded (duration, scale, prevalence, and covariate-support) shift: Wide y\_sd contracts 15.9x (Narrow 10.0x), Wide y\_mean flips from +0.00883 to -0.00011, Wide rebalance prevalence shifts from 0.762 to 0.228 (Narrow 0.881 to 0.504), and the model input event\_duration\_over\_81 moves from 1.000 to 0.025, outside training support. Transfer diagnostics: Wide: AUC=0.550, Gate=0.932; Narrow: AUC=0.549, Gate=0.966.}\end{minipage}\par
+
+\endgroup

@@ -1,0 +1,44 @@
+\begingroup
+\centering
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\par\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Controlled predictability phase transition and graceful degradation}
+\label{tab:17}
+\par\medskip\textbf{Panel A. Controlled synthetic predictability levels}
+
+
+\begin{tabular}{@{}lllllllllllll@{}}
+\toprule
+$\beta$ & AUC\_test & \makecell{Gate\\overall} & \makecell{Gate\\B0} & \makecell{Gate\\B1} & \makecell{Marginal\\B1} & \makecell{Scalar\\B1} & \makecell{BS\\B1} & \makecell{CG\\B0} & \makecell{CG\\B1} & \makecell{CG\\Width} & \makecell{CG/\\Scalar} & \makecell{CG/\\BS} \\
+\midrule
+0.0 & 0.524 & 0.988 & 0.987 & 0.988 & 0.7188 & 0.9485 & 0.9465 & 0.9875 & 0.9446 & 3.055 & 0.779$\times$ & 1.043$\times$ \\
+0.5 & 0.593 & 0.966 & 0.961 & 0.988 & 0.7580 & 0.8660 & 0.9600 & 0.9770 & 0.9560 & 2.757 & 0.833$\times$ & 0.993$\times$ \\
+1.0 & 0.711 & 0.864 & 0.837 & 0.969 & 0.6731 & 0.9500 & 0.9462 & 0.9747 & 0.9288 & 2.713 & 0.687$\times$ & 1.003$\times$ \\
+1.5 & 0.799 & 0.954 & 0.944 & 0.991 & 0.7688 & 0.9028 & 0.9339 & 0.9852 & 0.9303 & 3.111 & 0.887$\times$ & 0.997$\times$ \\
+2.5 & 0.890 & 0.649 & 0.561 & 0.962 & 0.7564 & 0.8855 & 0.9164 & 0.9369 & 0.9273 & 2.126 & 0.580$\times$ & 0.915$\times$ \\
+4.0 & 0.936 & 0.550 & 0.455 & 0.967 & 0.8304 & 0.9261 & 0.9457 & 0.9333 & 0.9348 & 1.673 & 0.539$\times$ & 0.830$\times$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\par\medskip\textbf{Panel B. Random $\hat p_1$ degradation ablation}
+
+
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Benchmark & \makecell{Random\\AUC} & Gate & \makecell{CG\\B0} & \makecell{CG\\B1} & \makecell{CG/\\Scalar} \\
+\midrule
+Wide AMM & 0.478 & 0.986 & 0.9558 & 0.9253 & 0.848$\times$ \\
+Narrow AMM & 0.497 & 0.977 & 0.9654 & 0.9570 & 0.981$\times$ \\
+Pendulum-v1 & 0.521 & 0.987 & 0.9324 & 0.9083 & 1.149$\times$ \\
+Acrobot-v1 & 0.518 & 0.986 & 0.9641 & 0.9833 & 0.975$\times$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+
+\vspace{0.5em}
+\par\noindent\begin{minipage}{\linewidth}\raggedright{\scriptsize Notes. Panel A uses the six prespecified $\beta$ levels, 5 training seeds, $\alpha=0.10$, and $\alpha_{\mathrm{gate}}=0.02$. All fits share one fixed calibration set and one fixed test set. AUC\_test is the mean test AUC over training-seed runs; Gate columns are activation fractions overall and by branch. Coverage entries are repeated-fit means; widths and width ratios use unrounded means. Panel B replaces the learned branch predictor with a random predictor; Random AUC and Gate are the corresponding test diagnostics. B0/B1 denote the true outcome branches.}\end{minipage}\par
+
+\endgroup

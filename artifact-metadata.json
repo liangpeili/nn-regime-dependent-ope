@@ -1,0 +1,28 @@
+{
+  "package": "nn-regime-dependent-ope",
+  "tag": "nn-v1.4b-2026-12-10",
+  "created_utc": "2026-12-10T05:41:40.884331+00:00",
+  "python": "3.12.3",
+  "dependencies": [
+    "numpy==2.5.4",
+    "scipy==1.18.1",
+    "pandas==3.1.1",
+    "scikit-learn==1.9.1",
+    "matplotlib==3.11.2",
+    "torch==2.15.0+cpu",
+    "gymnasium==1.0.0",
+    "mapie==1.6.0",
+    "requests==2.34.2",
+    "pymupdf==2.1"
+  ],
+  "file_count": 194,
+  "bytes": 14515281,
+  "main_md_sha256": "be61ba32d246e284e50af7f75032c27ee96d3272bff666c4e90330dd18a78c39",
+  "main_pdf_sha256": "8b17532997c43f1de912f18ec80881dc932d4ae1251b50b5e51b5c93cd5f8bc9",
+  "supp_pdf_sha256": "06fc1fe63b21a7c08adea053bf55f8fbb2d3319b8a3012f5a3b329f47f9e1fff",
+  "real_data_redaction": "event-level rows and input paths removed",
+  "public_audit_expected": {
+    "audit_numbers": "checked 200 ok 200 bad 0",
+    "audit_routeA_numbers": "checked 1616 ok 1616 bad 0"
+  }
+}

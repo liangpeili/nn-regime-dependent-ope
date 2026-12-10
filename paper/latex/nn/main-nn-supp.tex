@@ -1,0 +1,93 @@
+% Neural Networks (Elsevier) Supplementary Material.
+% Generated tables come from paper/tables/ via code/latex_convert_nn.py
+% and code/latex_postprocess_nn.py.
+\documentclass[preprint,12pt,numbers]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{caption}
+\captionsetup{hypcap=false}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newenvironment{proofsketch}{\par\noindent{\it Proof sketch.}\quad}{\par}
+\setlength{\tabcolsep}{2.5pt}
+
+\journal{Neural Networks}
+
+\begin{document}
+\raggedbottom
+
+\begin{frontmatter}
+
+\title{Supplementary Material for ``Regime-Dependent Off-Policy Evaluation: Identifiability, Coverage Boundaries, and Conformal-Gated Neural Calibration''}
+
+\author[inst1,inst2]{Peili Liang}
+\ead{liangpl@cuit.edu.cn}
+
+\author[inst1]{Bin Wu\texorpdfstring{\corref{cor1}}{}}
+\ead{wubin@swust.edu.cn}
+
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[inst1]{organization={School of Information and Control Engineering, Southwest University of Science and Technology},
+            addressline={59 Qinglong Avenue},
+            city={Mianyang},
+            postcode={621010},
+            state={Sichuan},
+            country={China}}
+
+\affiliation[inst2]{organization={College of Blockchain Industry, Chengdu University of Information Technology},
+            city={Chengdu},
+            postcode={610225},
+            state={Sichuan},
+            country={China}}
+
+\end{frontmatter}
+
+This Supplementary Material contains the full proofs (Appendix~A), additional protocol and table details (Appendix~B), reproduction commands and number-source mappings (Appendix~C), notation (Appendix~D), and the detailed L2/L3 and real-path calibration-support tables (Appendix~E). Related work appears in Section~9 of the main manuscript. References in this supplement are numbered independently of the main text; the two reference lists are not interchangeable.
+
+\appendix
+\section{Proofs}\label{app:a}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\theHtable}{A\arabic{table}}
+\input{appendix-a1}
+\input{appendix-a2}
+\setcounter{subsection}{2}
+\input{appendix-a3}
+\setcounter{subsection}{3}
+\input{appendix-a4}
+\setcounter{subsection}{4}
+\input{appendix-a5}
+\setcounter{subsection}{5}
+\input{appendix-a6}
+\setcounter{subsection}{6}
+\input{appendix-a7}
+\FloatBarrier
+\input{appendix-b}
+\FloatBarrier
+\input{tables/table6}
+\FloatBarrier
+\input{appendix-c}
+\input{appendix-d}
+\input{appendix-e}
+\FloatBarrier
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}
